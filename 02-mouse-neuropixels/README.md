@@ -1,5 +1,9 @@
 # 02 · How real neurons fire
 
+*Version 2 (December 2026), revised from version 1 (November 2026): error
+bands over trials, a response window that includes the VISp peak, and a check
+of when each area responds and how this depends on the movement.*
+
 ## Question
 How differently do real neurons fire from the textbook ideal of the LIF model:
 how often, and how regularly?
@@ -56,8 +60,9 @@ Two tools from *Neuronal Dynamics* (Gerstner et al., 2014):
    rate rises most among the neurons that fire below 5 Hz before the picture.
    Drew its raster plot and PSTH.
 4. Compared the mean response of six brain areas in trials with and without a
-   picture, and timed the motor-cortex response against the mouse's reaction
-   time on the wheel.
+   picture, with error bands over trials. Checked when each area responds,
+   whether the response depends on the mouse turning the wheel, and how many
+   VISp neurons follow the picture and how many the movement.
 5. Computed the Fano factor of every neuron in the 0.5 s *before* the picture,
    when all trials are the same condition, and compared it with the LIF neuron
    of project 01 at three currents. Checked it per area and for shorter windows.
@@ -77,16 +82,61 @@ by more than 2 Hz.
 ### Which brain areas respond
 ![Rate change in six brain areas, trials with and without a picture](figures/areas_psth.png)
 
-The primary visual cortex (VISp), the secondary motor cortex (MOs) and the
-anterior cingulate cortex (ACA) respond to the picture: their mean rate rises
-above the trials without a picture, by up to about 3 Hz. The hippocampus (CA3)
-and the lateral septum (LS) do not respond, and the subiculum (SUB) changes in
-both conditions alike.
+Rate change per area, ± 1 SEM over trials (168 with a picture, 46 without). The
+SEM runs over trials, not neurons: the neurons are recorded at the same time and
+often rise or fall together within a trial. The light stripe marks the response
+window.
 
-MOs peaks 0.12–0.15 s after the picture, but the mouse starts to turn the wheel
-only after a median of 210 ms (128 trials). The peak comes before the movement
-in most trials, so it looks more like preparing or choosing the movement than
-executing it. What ACA does here, this analysis cannot tell.
+| Area | Picture minus no picture, 0.05–0.35 s |
+|---|---|
+| ACA, anterior cingulate cortex | +1.3 ± 0.2 Hz |
+| MOs, secondary motor cortex | +0.9 ± 0.1 Hz |
+| VISp, primary visual cortex | +0.7 ± 0.3 Hz |
+| SUB, subiculum | +0.5 ± 0.4 Hz |
+| LS, lateral septum | +0.3 ± 0.1 Hz |
+| CA3, hippocampus | +0.2 ± 0.2 Hz |
+
+MOs and ACA respond clearly to the picture. CA3 does not, and LS hardly: its
+small difference comes from a dip of the gray curve. In this window, VISp cannot
+be told apart from SUB, because VISp also rises without a picture.
+
+### When each area responds
+The visual pathway runs from the eye through the thalamus to VISp, so VISp
+should respond first. Measured by the time to reach half of the peak, the order
+is the opposite: MOs 0.09 s, ACA 0.12 s, VISp 0.20 s. The first rise comes at
+about the same time: 0.06 s in the 29 VISp neurons that respond early, 0.05 s in
+MOs (neurons picked on half of the trials and timed on the other half).
+Steinmetz et al. (2019) saw activity emerge first in visual cortex when they
+averaged over many sessions; in this one session, a lead of VISp is not visible.
+
+| Trials with a picture | VISp, 0.18–0.30 s | ACA, 0.05–0.15 s |
+|---|---|---|
+| mouse turns the wheel (128) | +3.0 ± 0.3 Hz | +1.3 ± 0.1 Hz |
+| mouse holds still (40) | +0.1 ± 0.2 Hz | +0.2 ± 0.1 Hz |
+
+Early on (0.05–0.15 s), the VISp average rises only weakly. Its large peak comes
+when the mouse starts to turn the wheel (median reaction time 210 ms), and only
+if it does, also within the trials with 100 % contrast (+3.2 vs. +0.1 Hz). So
+most of the VISp response in this session goes with the movement, not with
+seeing the picture. The split cannot tell the movement itself from engagement:
+when the mouse holds still, it may also not have paid attention.
+
+The neuron counts suggest why the movement part dominates the average. Only 32
+of the 178 VISp neurons rise early with the picture (2 pass the same rule before
+the picture), while 85 respond more strongly when the mouse turns the wheel
+(about 30 expected by chance). A likely reason: a VISp neuron sees only a small
+part of the visual field, so the picture can drive only a few of them, while
+the movement reaches many. This fits Steinmetz et al. (2019), who found that
+neurons in nearly all brain regions responded when the mouse started a
+movement, and the finding that movements drive activity across the whole
+cortex (Stringer et al., 2019; Musall et al., 2019).
+
+MOs peaks at about 0.12 s, before most movements start, so it looks more like
+preparing or choosing the movement than executing it. ACA responds early almost
+only in the trials in which the mouse will turn the wheel. Steinmetz et al.
+found neurons that encode the picture itself only occasionally in frontal areas
+such as MOs and ACA, so much of their response here may be about the coming
+action rather than the picture; this analysis cannot separate the two.
 
 ### Clockwork or dice?
 The main figure is shown under "Key result" at the top. Left: the LIF neuron at
@@ -132,7 +182,9 @@ above). My hypothesis was that the mouse expects a picture and learns this
 expectation during the session. Then the bump should grow over the session. It
 does not: +1.3 Hz in the first half of the trials without a picture, +1.0 Hz in
 the second half. It is larger in the 12 trials in which the mouse turns the
-wheel anyway (+2.1 Hz) than in the 34 in which it holds still (+0.8 Hz). The
+wheel anyway (+2.1 Hz) than in the 34 in which it holds still (+0.8 Hz). With a
+picture, the large VISp peak goes with the movement (see above); the bump may be
+a weaker form of the same, but 12 trials are too few to say. The
 mice were trained on the task before the recordings, so an expectation could be
 there from the start; this check only rules out learning within the session.
 The cause stays open.
@@ -149,12 +201,25 @@ The cause stays open.
   not easy to see. I thought there is one clear area for visual processing, with
   lots of neurons responding, because that is how textbooks put it: this area
   processes this information. How exactly it happens, and which neuron does
-  what, is always left out, because we cannot say it that precisely.
+  what, is always left out, because we cannot say it that precisely. Now I
+  understand one reason: each neuron in the visual cortex sees only a small part
+  of the visual field, its receptive field. Only the neurons whose receptive
+  field contains the picture can respond to it, here 32 of the 178 in VISp.
 - Comparing the brain areas was interesting too: some areas did not respond to
   the picture at all. I would not have expected the motor cortex to respond. I
   would have said: if it fires, then because the mouse moves, not because of the
   picture. That the ACA responds as well seems strange to me; I do not
   understand it yet.
+- I expected the visual cortex to respond first, because it is the first
+  station in the chain. The picture should arrive there and only then move on
+  to areas like ACA and MOs. The data showed the opposite: most of the response
+  arrived in MOs after 0.09 s, but in VISp only after 0.20 s. At first I thought
+  I had made a mistake. Then I learned that information in the brain does not
+  only flow forward, from the eye to higher areas, but also backward. I did not
+  know that VISp can be influenced by frontal areas like ACA and MOs, or by
+  whether the animal moves and how alert it is. In this mouse, many more VISp
+  neurons followed the movement (85 of 178) than the picture (32), so on average
+  the movement part was larger.
 - It surprised me that even the LIF neuron has a Fano factor above zero,
   although it should be perfectly deterministic. It makes sense, though: the
   windows cut its regular rhythm, so the count can be off by one spike, the
@@ -174,15 +239,15 @@ The cause stays open.
   general these numbers are.
 - The LIF neuron is a deliberately extreme reference without any noise, not a
   realistic model of a cortical neuron.
-- The interpretations (engagement, movement planning in MOs) are correlations,
-  not tested causes. The checks of the gray bump rest on few trials (12 vs. 34).
+- The interpretations (engagement, movement planning in MOs, movement in VISp)
+  are correlations, not tested causes. The checks of the gray bump rest on few trials (12 vs. 34).
 - The Fano factor depends on choices: the window length and the 2-Hz cut.
 - Area averages mix responding and silent neurons.
 - Next:
   - Does the extra variance come from how awake the mouse is? The data include
     the pupil size, a common measure of arousal.
-  - Planning or executing in MOs: compare trials with a picture in which the
-    mouse turns the wheel with those in which it holds still.
+  - Movement or engagement in VISp: align the activity to the start of the
+    wheel movement instead of the picture.
   - Why does ACA respond to the picture?
   - Engagement or adaptation: compare late trials in which the mouse still
     turns the wheel with late trials in which it does not. Adaptation predicts
@@ -204,5 +269,11 @@ checks for both observations and the timing check for the motor cortex.
 - Steinmetz, N. A., Zatka-Haas, P., Carandini, M., & Harris, K. D. (2019).
   Distributed coding of choice, action and engagement across the mouse brain.
   *Nature* 576, 266–273.
+- Musall, S., Kaufman, M. T., Juavinett, A. L., Gluf, S., & Churchland, A. K.
+  (2019). Single-trial neural dynamics are dominated by richly varied
+  movements. *Nature Neuroscience* 22, 1677–1686.
+- Stringer, C., Pachitariu, M., Steinmetz, N., Reddy, C. B., Carandini, M., &
+  Harris, K. D. (2019). Spontaneous behaviors drive multidimensional, brainwide
+  activity. *Science* 364, eaav7893.
 - Neuromatch Academy, Computational Neuroscience course: preprocessed version
   of the Steinmetz data. https://compneuro.neuromatch.io
