@@ -1,9 +1,10 @@
 # 02 · How real neurons fire
 
 *Version 2 (December 2026), revised from version 1 (November 2026): error
-bands over trials, a response window that includes the VISp peak, a check of
-when each area responds and how this depends on the movement, and a test of
-whether the extra variability of real neurons is a slow drift.*
+bands over trials, a response window that includes the VISp peak, the timing of
+each area and its link to the movement, a test of whether the extra variability
+of real neurons is a slow drift, checks with the face movements, and a
+comparison with the original study.*
 
 ## Question
 How differently do real neurons fire from the textbook ideal of the LIF model:
@@ -68,7 +69,9 @@ Two tools from *Neuronal Dynamics* (Gerstner et al., 2014):
 5. Computed the Fano factor of every neuron in the 0.5 s *before* the picture,
    when all trials are the same condition, and compared it with the LIF neuron
    of project 01 at three currents. Checked it per area and for shorter windows.
-6. Followed up two things I noticed: the response fades over the session, and
+6. Tested whether the extra variability is a slow drift over the session, and
+   whether movements of the face explain it.
+7. Followed up two things I noticed: the response fades over the session, and
    VISp rises a little even without a picture.
 
 ## Results
@@ -175,6 +178,16 @@ between 6.7 and 7.3 Hz over the session. So the fading response (below) and the
 extra variance are two different things: the slow change is in the response to
 the picture, not in the rate before it.
 
+Movements of the face explain little of the fast changes, at least as measured
+here. Taking out the face motion energy (how much the video image of the face
+changes from frame to frame) lowers the median Fano factor only from 1.88 to
+1.81, about 8 % of the extra variance; with the pupil size added, to 1.77
+(13 %). The count of 43 % of the neurons does go with the face (5 % expected by
+chance), so the face matters for many neurons, but only for a small part of
+their variance. This uses one number for the whole face; Stringer et al. (2019)
+used many movement patterns from the face video. What changes the rate so
+quickly stays open.
+
 ### Two open observations
 **The response fades over the session.** I split the trials with a picture
 into three parts in time order:
@@ -195,12 +208,33 @@ above). My hypothesis was that the mouse expects a picture and learns this
 expectation during the session. Then the bump should grow over the session. It
 does not: +1.3 Hz in the first half of the trials without a picture, +1.0 Hz in
 the second half. It is larger in the 12 trials in which the mouse turns the
-wheel anyway (+2.1 Hz) than in the 34 in which it holds still (+0.8 Hz). With a
-picture, the large VISp peak goes with the movement (see above); the bump may be
-a weaker form of the same, but 12 trials are too few to say. The
+wheel anyway (+2.1 Hz) than in the 34 in which it holds still (+0.8 Hz). The
 mice were trained on the task before the recordings, so an expectation could be
 there from the start; this check only rules out learning within the session.
-The cause stays open.
+
+The bump goes with a movement of the face. Without a picture, the face motion
+energy rises from about 0.6 to 0.86 at 0.2 s, and trials with a larger rise have
+a larger VISp bump (r = +0.50, p < 0.001; +1.6 vs. +0.8 Hz between the halves).
+With a picture, the face moves much more and the VISp response at 0.15–0.25 s
+follows it closely (r = +0.75). So the bump is probably the same
+movement-related activity as the large VISp peak, only smaller. In the 34
+trials in which the mouse also holds the wheel still, the link is weaker
+(r = +0.41, p = 0.02). Why the mouse moves its face at about 0.2 s without a
+picture stays open; one possibility is that it expects a picture at this point
+of the trial.
+
+### How this fits the original study
+Steinmetz et al. (2019) recorded about 30,000 neurons in 42 brain regions of
+mice doing this task. They found that neurons in nearly all regions respond
+when the mouse starts a movement; that neurons encoding the picture are common
+in visual cortex, thalamus and superior colliculus but only occasional in
+frontal areas such as MOs and ACA; and that activity before the picture predicts
+whether the mouse takes part in a trial. This one session fits the first two
+points: most of the VISp response goes with the movement, and the early ACA
+response appears almost only when the mouse will turn the wheel. Averaged over
+many sessions, they saw activity emerge first in visual cortex; in this one
+session, a lead of VISp is not visible. Their engagement result I did not test
+directly; the fading response over the session points in the same direction.
 
 ## What I learned
 - What surprised me most is how irregular real neurons are. I did not know
@@ -258,9 +292,9 @@ The cause stays open.
 - The Fano factor depends on choices: the window length and the 2-Hz cut.
 - Area averages mix responding and silent neurons.
 - Next:
-  - What makes the rate change so quickly from trial to trial: how awake the
-    mouse is, or movements of its face? The data include the pupil size, a
-    common measure of arousal, and the face movements.
+  - What makes the rate change so quickly from trial to trial? One number for
+    the face and the noisy pupil explain little; the many movement patterns of
+    the full face video, as in Stringer et al. (2019), may explain more.
   - Movement or engagement in VISp: align the activity to the start of the
     wheel movement instead of the picture.
   - Why does ACA respond to the picture?
