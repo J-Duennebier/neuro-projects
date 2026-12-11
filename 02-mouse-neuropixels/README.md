@@ -1,8 +1,9 @@
 # 02 · How real neurons fire
 
 *Version 2 (December 2026), revised from version 1 (November 2026): error
-bands over trials, a response window that includes the VISp peak, and a check
-of when each area responds and how this depends on the movement.*
+bands over trials, a response window that includes the VISp peak, a check of
+when each area responds and how this depends on the movement, and a test of
+whether the extra variability of real neurons is a slow drift.*
 
 ## Question
 How differently do real neurons fire from the textbook ideal of the LIF model:
@@ -19,7 +20,8 @@ is 0.015. A neuron in the mouse's primary visual cortex with almost the same rat
 is 1.87, and 88 % lie above 1, the value for a Poisson process. Real neurons are
 not only far from clockwork; their counts vary even more than random spiking at
 a fixed rate would allow, which suggests that the rate itself changes from trial
-to trial.
+to trial. These changes are mostly fast, from one trial to the next, not a slow
+drift over the session.
 
 ## Data
 Neuropixels recordings from mice doing a visual task (Steinmetz et al., 2019),
@@ -158,9 +160,20 @@ grows with the rate, so F gets smaller at higher currents.
 The real neurons vary more than a Poisson process. Per brain area, the median
 lies between 1.44 (LS) and 2.39 (MOs). The Fano factor also grows with the
 window length: 1.31 at 0.1 s, 1.60 at 0.25 s, 1.87 at 0.5 s. For a Poisson
-process with a fixed rate it would stay at 1. Slow changes of the rate from
-trial to trial predict this growth, because a rate difference adds up over a
-longer window faster than the counting noise does.
+process with a fixed rate it would stay at 1. Changes of the rate from trial to
+trial that are slower than the window predict this growth, because a rate
+difference adds up over a longer window faster than the counting noise does.
+
+These changes are not a slow drift over the session. Within blocks of 20
+consecutive trials, where a slow drift hardly changes the rate, the median Fano
+factor is still 1.67, and within blocks of 5 trials 1.61 (all 214 trials with
+the same variance formula: 1.88). A slow drift explains only about a quarter of
+the extra variance; most of it changes from one trial to the next. As controls,
+the same calculation with the trials in random order gives 1.84–1.87, and
+simulated Poisson neurons give 0.98–0.99. The mean rate before the picture also stays
+between 6.7 and 7.3 Hz over the session. So the fading response (below) and the
+extra variance are two different things: the slow change is in the response to
+the picture, not in the rate before it.
 
 ### Two open observations
 **The response fades over the session.** I split the trials with a picture
@@ -240,12 +253,14 @@ The cause stays open.
 - The LIF neuron is a deliberately extreme reference without any noise, not a
   realistic model of a cortical neuron.
 - The interpretations (engagement, movement planning in MOs, movement in VISp)
-  are correlations, not tested causes. The checks of the gray bump rest on few trials (12 vs. 34).
+  are correlations, not tested causes. The checks of the gray bump rest on few
+  trials (12 vs. 34).
 - The Fano factor depends on choices: the window length and the 2-Hz cut.
 - Area averages mix responding and silent neurons.
 - Next:
-  - Does the extra variance come from how awake the mouse is? The data include
-    the pupil size, a common measure of arousal.
+  - What makes the rate change so quickly from trial to trial: how awake the
+    mouse is, or movements of its face? The data include the pupil size, a
+    common measure of arousal, and the face movements.
   - Movement or engagement in VISp: align the activity to the start of the
     wheel movement instead of the picture.
   - Why does ACA respond to the picture?
