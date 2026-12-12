@@ -3,8 +3,8 @@
 *Version 2 (December 2026), revised from version 1 (November 2026): error
 bands over trials, a response window that includes the VISp peak, the timing of
 each area and its link to the movement, a test of whether the extra variability
-of real neurons is a slow drift, checks with the face movements, and a
-comparison with the original study.*
+of real neurons is a slow drift, a figure of the drift over the session, checks
+with face and wheel movements, and a comparison with the original study.*
 
 ## Question
 How differently do real neurons fire from the textbook ideal of the LIF model:
@@ -21,8 +21,8 @@ is 0.015. A neuron in the mouse's primary visual cortex with almost the same rat
 is 1.87, and 88 % lie above 1, the value for a Poisson process. Real neurons are
 not only far from clockwork; their counts vary even more than random spiking at
 a fixed rate would allow, which suggests that the rate itself changes from trial
-to trial. These changes are mostly fast, from one trial to the next, not a slow
-drift over the session.
+to trial. These changes are mostly fast, from one trial to the next or within a
+trial, not a slow drift over the session.
 
 ## Data
 Neuropixels recordings from mice doing a visual task (Steinmetz et al., 2019),
@@ -70,7 +70,7 @@ Two tools from *Neuronal Dynamics* (Gerstner et al., 2014):
    when all trials are the same condition, and compared it with the LIF neuron
    of project 01 at three currents. Checked it per area and for shorter windows.
 6. Tested whether the extra variability is a slow drift over the session, and
-   whether movements of the face explain it.
+   whether movements of the face or the wheel explain it.
 7. Followed up two things I noticed: the response fades over the session, and
    VISp rises a little even without a picture.
 
@@ -163,45 +163,55 @@ grows with the rate, so F gets smaller at higher currents.
 The real neurons vary more than a Poisson process. Per brain area, the median
 lies between 1.44 (LS) and 2.39 (MOs). The Fano factor also grows with the
 window length: 1.31 at 0.1 s, 1.60 at 0.25 s, 1.87 at 0.5 s. For a Poisson
-process with a fixed rate it would stay at 1. Changes of the rate from trial to
-trial that are slower than the window predict this growth, because a rate
-difference adds up over a longer window faster than the counting noise does.
+process with a fixed rate it would stay at 1. It grows, but more slowly than in
+proportion to the window. If the rate changed only from trial to trial and
+stayed constant within each window, the extra part F − 1 would grow in
+proportion to the window, from 0.31 at 0.1 s to 1.55 at 0.5 s. It reaches only
+0.87. So the rate also changes within the window: changes much faster than the
+window average out and add only a constant amount to F − 1, and only changes
+about as slow as the window or slower make it grow.
 
 These changes are not a slow drift over the session. Within blocks of 20
 consecutive trials, where a slow drift hardly changes the rate, the median Fano
 factor is still 1.67, and within blocks of 5 trials 1.61 (all 214 trials with
 the same variance formula: 1.88). A slow drift explains only about a quarter of
-the extra variance; most of it changes from one trial to the next. As controls,
-the same calculation with the trials in random order gives 1.84–1.87, and
-simulated Poisson neurons give 0.98–0.99. The mean rate before the picture also stays
-between 6.7 and 7.3 Hz over the session. So the fading response (below) and the
-extra variance are two different things: the slow change is in the response to
-the picture, not in the rate before it.
+the extra variance; most of it is fast and changes from one trial to the next or
+even within a trial. As controls, the same calculation with the trials in random
+order gives 1.84–1.87, and simulated Poisson neurons give 0.98–0.99. Averaged
+over all active neurons, the rate before the picture stays between 6.7 and
+7.3 Hz over the session, but single areas drift in opposite directions (below).
+So the fading response and the extra variance are two different things: a slow
+drift is there, but it is small compared with the fast changes.
 
 Movements of the face explain little of the fast changes, at least as measured
 here. Taking out the face motion energy (how much the video image of the face
 changes from frame to frame) lowers the median Fano factor only from 1.88 to
 1.81, about 8 % of the extra variance; with the pupil size added, to 1.77
-(13 %). The count of 43 % of the neurons does go with the face (5 % expected by
-chance), so the face matters for many neurons, but only for a small part of
-their variance. This uses one number for the whole face; Stringer et al. (2019)
-used many movement patterns from the face video. What changes the rate so
-quickly stays open.
+(13 %). The mouse also moves the wheel a little before the picture, in 69 % of
+the trials, but the wheel explains even less (1.85); face, pupil and wheel
+together bring it to 1.74 (16 %). The count of 43 % of the neurons does go with
+the face (5 % expected by chance), so the face matters for many neurons, but
+only for a small part of their variance. This uses one number for the whole
+face; Stringer et al. (2019) used many movement patterns from the face video.
+What changes the rate so quickly stays open.
 
 ### Two open observations
-**The response fades over the session.** I split the trials with a picture
-into three parts in time order:
+**The response fades over the session.**
+![Rate of the 31 responding VISp neurons before and after the picture over the session, and how often the mouse turns the wheel](figures/drift_over_session.png)
 
-| Part of the session | Response of the 31 VISp neurons | Mouse turns the wheel |
-|---|---|---|
-| first third | +8.3 Hz | 96 % |
-| second third | +4.4 Hz | 77 % |
-| last third | +1.3 Hz | 55 % |
+In thirds of the trials with a picture, the response of the 31 VISp neurons
+falls from +8.3 to +4.4 to +1.3 Hz, while the mouse turns the wheel in 96 %,
+77 % and 55 % of the trials. Most of this comes from the rate after the picture,
+which falls from 16.6 to 10.8 Hz; the rate before it rises a little, from 8.3
+to 9.5 Hz. The response falls while the mouse takes part less and less. This
+points to engagement rather than the neurons getting used to the picture, but
+it is a correlation: slow adaptation over many repetitions would also weaken
+the response.
 
-The response falls while the mouse takes part less and less. This points to
-engagement rather than the neurons getting used to the picture, but it is a
-correlation: slow adaptation over many repetitions would also weaken the
-response.
+The rate before the picture drifts in whole areas, too. Over the three thirds of
+all trials, it rises by 15–24 % in VISp, MOs and ACA (and by 18 % in SUB), falls
+by 31 % in CA3 and stays flat in LS. Averaged over all neurons, these drifts
+cancel.
 
 **VISp rises a little without a picture** (about +1.8 Hz at 0.2 s, gray curve
 above). My hypothesis was that the mouse expects a picture and learns this
@@ -220,8 +230,12 @@ follows it closely (r = +0.75). So the bump is probably the same
 movement-related activity as the large VISp peak, only smaller. In the 34
 trials in which the mouse also holds the wheel still, the link is weaker
 (r = +0.41, p = 0.02). Why the mouse moves its face at about 0.2 s without a
-picture stays open; one possibility is that it expects a picture at this point
-of the trial.
+picture stays open. Boredom would predict a face movement that grows over the
+session and is not tied to a moment in the trial. The opposite is seen: the rise
+is tied to about 0.2 s, and it is smaller in the second half of the trials
+without a picture (+0.10 vs. +0.21), when the face also moves less overall. This
+fits an expectation of the picture that fades as the mouse takes part less
+better than boredom; with 23 trials per half, it is only a hint.
 
 ### How this fits the original study
 Steinmetz et al. (2019) recorded about 30,000 neurons in 42 brain regions of
@@ -233,8 +247,10 @@ whether the mouse takes part in a trial. This one session fits the first two
 points: most of the VISp response goes with the movement, and the early ACA
 response appears almost only when the mouse will turn the wheel. Averaged over
 many sessions, they saw activity emerge first in visual cortex; in this one
-session, a lead of VISp is not visible. Their engagement result I did not test
-directly; the fading response over the session points in the same direction.
+session, a lead of VISp is not visible. Their engagement result fits two things
+here: the response fades as the mouse takes part less, and the rate before the
+picture rises in VISp, MOs and ACA, as expected if neocortical activity before
+the picture is lower in engaged mice. With one session, this is a hint.
 
 ## What I learned
 - What surprised me most is how irregular real neurons are. I did not know
@@ -292,9 +308,9 @@ directly; the fading response over the session points in the same direction.
 - The Fano factor depends on choices: the window length and the 2-Hz cut.
 - Area averages mix responding and silent neurons.
 - Next:
-  - What makes the rate change so quickly from trial to trial? One number for
-    the face and the noisy pupil explain little; the many movement patterns of
-    the full face video, as in Stringer et al. (2019), may explain more.
+  - What makes the rate change so quickly from trial to trial? Face, pupil and
+    wheel together explain about 16 %; the many movement patterns of the full
+    face video, as in Stringer et al. (2019), may explain more.
   - Movement or engagement in VISp: align the activity to the start of the
     wheel movement instead of the picture.
   - Why does ACA respond to the picture?
