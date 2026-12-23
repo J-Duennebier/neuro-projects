@@ -1,5 +1,8 @@
 # 02 · How real neurons fire
 
+**Status: complete (December 2026).** Ideas beyond this are listed under
+[Limits and next steps](#limits-and-next-steps).
+
 *Version 2 (December 2026), revised from version 1 (November 2026): new are the
 timing of each area, trials without the task, the alignment to the wheel, the model
 test and the Fano factor in all 13 sessions.*
