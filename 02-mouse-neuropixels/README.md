@@ -1,10 +1,8 @@
 # 02 · How real neurons fire
 
-*Version 2 (December 2026), revised from version 1 (November 2026): error
-bands over trials, the timing of each area, tests that separate the picture from
-the movement (trials without the task, alignment to the wheel), a test of whether
-the extra variability of real neurons is a slow drift, a model test of which
-ingredient the LIF neuron is missing, and the Fano factor in all 13 sessions.*
+*Version 2 (December 2026), revised from version 1 (November 2026): new are the
+timing of each area, trials without the task, the alignment to the wheel, the model
+test and the Fano factor in all 13 sessions.*
 
 ## Question
 How differently do real neurons fire from the textbook ideal of the LIF model:
@@ -35,13 +33,15 @@ windows in between by up to 0.14 ([figure](#which-ingredient-is-missing)).
 In short, the real neurons in this session are
 
 - **sparse**: only 32 of the 178 neurons in the visual cortex rise early with
-  the picture,
-- **delayed**: their first rise comes about 0.06 s after the picture, because the
-  signal has to travel from the eye to the cortex first,
+  the picture (by more than 1 Hz),
+- **delayed**: their first rise comes about 0.05–0.11 s after the picture,
+  depending on which trials are used, because the signal has to travel from the
+  eye to the cortex first,
 - **noisy**: the same neuron fires differently in every trial,
 - **mixed**: their rate depends not only on the picture but also on what the
   animal does. In the visual cortex, 85 of the 178 neurons respond more strongly
-  when the mouse turns the wheel (about 30 expected by chance, at most 79).
+  (by more than 1 Hz) when the mouse turns the wheel (about 30 expected by
+  chance, at most 79).
 
 ## Data
 Neuropixels recordings from mice doing a visual task (Steinmetz et al., 2019),
@@ -135,9 +135,10 @@ be told apart from SUB, because VISp also rises without a picture.
 ### When each area responds
 The visual pathway runs from the eye through the thalamus to VISp, so VISp
 should respond first. Measured by the time to reach half of the peak, the order
-is the opposite: MOs 0.09 s, ACA 0.12 s, VISp 0.20 s. The first rise comes at
-about the same time: 0.06 s in the VISp neurons that respond early, 0.05 s in MOs
-(neurons picked on half of the trials and timed on the other half). Steinmetz et
+is the opposite: MOs 0.09 s, ACA 0.12 s, VISp 0.20 s. The first rises lie closer
+together: about 0.08 s (0.05–0.11 s) in the VISp neurons that respond early and
+0.06 s (0.04–0.07 s) in MOs. The ranges come from 200 random splits: neurons
+picked on one half of the trials, timed on the other. Steinmetz et
 al. (2019) saw activity emerge first in visual cortex when they averaged over
 many sessions; in this one session, a lead of VISp is not visible.
 
@@ -164,12 +165,12 @@ to +0.5 Hz without). This cannot tell the movement itself from engagement: when 
 mouse holds still, or has no task, it may also not have paid attention.
 
 Why does the movement part dominate the average? 32 of the 178 VISp neurons rise
-early with the picture (2 pass the same rule before the picture), while 85 respond
-more strongly when the mouse turns the wheel (about 30 expected by chance, at most
-79). A likely reason: a VISp neuron sees only a small part of the visual field, so
-the picture can drive only a few of them, while the movement reaches many. This
-fits the finding that movements drive activity across the whole cortex (Stringer
-et al., 2019; Musall et al., 2019).
+by more than 1 Hz early with the picture (2 pass the same rule before the picture),
+while 85 respond more strongly, also by more than 1 Hz, when the mouse turns the
+wheel (about 30 expected by chance, at most 79). A likely reason: a VISp neuron sees
+only a small part of the visual field, so the picture can drive only a few of them,
+while the movement reaches many. This fits the finding that movements drive activity
+across the whole cortex (Stringer et al., 2019; Musall et al., 2019).
 
 MOs peaks at about 0.12 s, before most movements start, so it looks more like
 preparing or choosing the movement than executing it. But part of its early
@@ -199,8 +200,13 @@ lies between 1.44 (LS) and 2.39 (MOs). In all 13 sessions it lies above 1 (1.40 
 length: 1.31 at 0.1 s, 1.60 at 0.25 s, 1.87 at 0.5 s. It does so in every session.
 For a Poisson process with a fixed rate it would stay at 1. If the rate changed
 only from trial to trial, the extra part F − 1 would grow in proportion to the
-window, from 0.31 to 1.55. It reaches only 0.87, so the rate also changes within
-the window.
+window, from 0.31 to 1.55. It reaches only 0.87. This argument assumes Poisson-like
+spiking: short bursts plus a constant rate per trial could give a similar curve. So
+I checked it directly. If the rate stayed constant within a trial, two 50-ms pieces
+of the same trial would be linked equally strongly at every distance. But the link
+(covariance divided by the mean count) falls from 0.082 at 100 ms to 0.026 at
+450 ms; with the pieces in random order it stays at about 0.07. Bursts are too short
+to explain this.
 
 **It is not a slow drift.** Within blocks of 20 consecutive trials, where a slow
 drift hardly changes the rate, the median Fano factor is still 1.67 (all 214
@@ -268,45 +274,47 @@ neurons that fire in bursts, for example, can also be less regular than a Poisso
 process (Sect. 7.3). It also does not tell where the changes come from.
 
 ### Two open observations
-**The response fades over the session, mostly because the mouse reacts later.**
+**The response fades over the session, mostly because the mouse turns the wheel
+later or not at all.**
 ![Rate of the 31 responding VISp neurons in three parts of the session, aligned to the picture and aligned to the start of the wheel movement](figures/response_aligned_to_wheel.png)
 
 In a fixed window after the picture (0.05–0.25 s), the response of the 31 VISp
-neurons falls from +8.3 to +4.4 to +1.3 Hz over the three thirds of the trials
-with a picture. But the mouse also turns the wheel less often (in 96 %, 77 % and
-55 % of the trials) and later (median 180, 220 and 1050 ms), and these neurons
-follow the wheel. So the window misses more and more of the response. Aligned to
-the start of the wheel movement, it falls much less: +14.6 ± 0.8, +12.2 ± 0.8 and
-+10.3 ± 1.2 Hz. What changes most is the behaviour: the mouse takes part less and
-reacts later, as if it loses interest. A smaller loss in the response itself
-remains. Many of the late turns come after the tone and may be a different kind of
-movement, so its cause stays open.
+neurons that rise by more than 2 Hz falls from +8.3 to +4.4 to +1.3 Hz over the
+three thirds of the trials with a picture. But these neurons follow the wheel, and
+the behaviour changes, too:
 
-The rate before the picture drifts, too. Over the three thirds of all trials, it
-rises by 15–24 % in VISp, MOs and ACA (and by 18 % in SUB), falls by 31 % in CA3
-and stays flat in LS. Averaged over all neurons, these drifts cancel.
+| Trials with a picture | first third | second third | last third |
+|---|---|---|---|
+| turn within 0.3 s | 88 % | 50 % | 14 % |
+| later turn | 9 % | 27 % | 41 % |
+| no turn | 4 % | 23 % | 45 % |
+
+Without a turn there is hardly a response (+0.6 Hz), and with a late turn it comes
+after the window. In the trials with a turn, aligned to the start of the wheel
+movement, it falls much less: +14.6 ± 0.8, +12.2 ± 0.8 and +10.3 ± 1.2 Hz. A smaller
+loss in the response itself remains. Many of the late turns come after the tone and may be
+a different kind of movement, so its cause stays open.
+
+The rate before the picture drifts, too. From the first to the last third of all
+trials, it is 15–24 % higher in VISp, MOs and ACA (and 18 % in SUB), 31 % lower in
+CA3 and flat in LS. Only VISp and SUB rise steadily; MOs and ACA first fall (MOs by
+18 %) and then rise. Averaged over all neurons, these drifts cancel.
 
 **VISp rises a little without a picture** (about +1.8 Hz at 0.2 s, gray curve
 above). My hypothesis was that the mouse expects a picture and learns this
-expectation during the session. Then the bump should grow over the session. It
-does not: +1.3 Hz in the first half of the trials without a picture, +1.0 Hz in
-the second half. The mice were trained before the recordings, so an expectation
-could be there from the start; this check only rules out learning within the
-session.
+expectation during the session. Then the bump should grow over the session. I see
+no growth (+1.3 ± 0.5 Hz in the first half of the trials without a picture,
++1.0 ± 0.6 Hz in the second), but with 23 trials per half, a small one could be
+missed. The mice were also trained before the recordings, so an expectation could
+be there from the start. The hypothesis stays open.
 
-The bump goes with movement. It is larger in the 12 trials in which the mouse
-turns the wheel anyway (+2.1 Hz) than in the 34 in which it holds still (+0.8 Hz).
-The face also moves more at about 0.2 s, and trials with a larger face movement
-have a larger bump (r = +0.50, p ≈ 0.001). So the bump is probably the same
-movement-related activity as the large VISp peak, only smaller. In the 34 trials
-in which the mouse holds still, the link is weaker (r = +0.41, p = 0.02), and the
-bump hardly differs between strong and weak face movements (+0.9 vs. +0.8 Hz).
-
-Why the mouse moves its face at about 0.2 s without a picture stays open. Boredom
-would predict a face movement that grows over the session and is not tied to a
-moment in the trial. The opposite is seen: it is tied to about 0.2 s and smaller in
-the second half (+0.10 vs. +0.21). This fits a fading expectation better than
-boredom, but with 23 trials per half, it is only a hint.
+The bump goes with movements of the face: trials in which the face moves more at
+0.1–0.3 s have a larger bump (r = +0.50, p ≈ 0.001). So it may be the same
+movement-related activity as the large VISp peak, only smaller. But this is a
+correlation in 46 trials, and in the 34 in which the mouse holds the wheel still, it
+is weaker (r = +0.41, p ≈ 0.02). The wheel does not settle it: +2.1 ± 0.8 Hz in the
+12 trials with a turn and +0.8 ± 0.4 Hz in the 34 without can differ by chance
+(p = 0.17), and most of these turns start only after the bump.
 
 ### How this fits the original study
 Steinmetz et al. (2019) recorded about 30,000 neurons in 42 brain regions of
@@ -318,10 +326,10 @@ mice doing this task.
   thalamus and superior colliculus, but only occasionally in frontal areas such as
   MOs and ACA. Here, ACA hardly responds without a wheel turn; MOs does a little.
 - **Engagement:** when mice were engaged, they found lower activity before the
-  picture in the neocortex and higher activity in subcortical areas. Here, as the
-  mouse takes part less, the rate before the picture rises in VISp, MOs and ACA,
-  which fits; LS, the clearly subcortical area, stays flat, which does not. With
-  one session, this is only a hint.
+  picture in the neocortex and higher activity in subcortical areas. This fits
+  only partly here. As the mouse takes part less, the rate before the picture rises
+  steadily in VISp, but MOs and ACA first fall, and LS, the clearly subcortical
+  area, stays flat.
 
 ## What I learned
 - What surprised me most is how irregular real neurons are. I did not know
@@ -354,6 +362,15 @@ mice doing this task.
   whether the animal moves and how alert it is. In this mouse, many VISp neurons
   followed the movement (85 of 178, about 30 expected by chance), so on average
   the movement part was larger.
+- I was sure that my example neuron fires because of the picture. It surprised me
+  that it follows the wheel instead: when the mouse turns later, the neuron also
+  fires later. As I wrote in the last point, I did not know that the visual cortex
+  gets more than the information from the eye. And I had not expected this
+  influence to be so strong that a neuron in the visual cortex fires with a
+  movement. It is also the main reason why the response seemed to fade over the
+  session: we always looked at the same window after the picture and did not
+  consider that the mouse might react later or not at all, so we missed the later
+  responses.
 - It surprised me that even the LIF neuron has a Fano factor above zero,
   although it should be perfectly deterministic. It makes sense, though: the
   windows cut its regular rhythm, so the count can be off by one spike, the
@@ -383,9 +400,9 @@ mice doing this task.
 - I knew that model 3 would overshoot, but not by that much. What surprised me
   most in this test is that even model 4 does not match my data completely: it
   agrees at 0.1 s and 0.5 s, but for the windows in between, its Fano factor is a
-  little too high. So the whole thing is even more complex than the four models I used here.
-  It shows me how far reality is from the first few chapters of a textbook, which
-  simplify a lot to introduce the ideas.
+  little too high. So the whole thing is even more complex than the four models I
+  used here. It shows me how far reality is from the first few chapters of a
+  textbook, which simplify a lot to introduce the ideas.
 - I expected engagement to show up much more clearly in the data. I still have
   to learn to move from textbook thinking, where everything is clear and
   unambiguous, to research thinking, where nothing is clear and you can only
