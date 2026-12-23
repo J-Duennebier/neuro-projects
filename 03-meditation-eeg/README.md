@@ -60,9 +60,9 @@ alpha (9–11 Hz). Power is compared in decibels, $10\log_{10}P$: a difference o
 2. Downloaded the data (40 recordings).
 3. Read the answers from the log files of the experiment program, because the
    EEG file does not say which question an answer belongs to; the clocks of the
-   log files and the EEG were matched by the question times. I wrote the rule
-   that turns two answers into a state: meditation if Q1 > Q2, mind wandering
-   if Q2 > Q1; equal answers are left out, as in the paper.
+   log files and the EEG were matched by the question times. Two answers give one
+   state: meditation if Q1 > Q2, mind wandering if Q2 > Q1; equal answers are
+   left out, as in the paper.
 4. Cleaned the EEG: a 2-Hz high-pass filter, the average reference, two broken
    channels rebuilt from their neighbours, and a rule that drops a 10-s window
    when any channel swings more than 200 µV (eye movements, muscles).
@@ -77,9 +77,9 @@ alpha (9–11 Hz). Power is compared in decibels, $10\log_{10}P$: a difference o
    cluster test, and tested the two regions where the paper found its effect.
    Repeated the tests without the artifact rule.
 8. Bonus: asked whether a single 10-s window can predict whether the person
-   will report meditation or mind wandering. I wrote the line that compares
-   every person only with themself (a z-score per person). Answer: no for the
-   experts, a little for the non-experts.
+   will report meditation or mind wandering. Every person is compared only with
+   themself (a z-score per person). Answer: no for the experts, a little for the
+   non-experts.
 9. Checked two things I noticed about the experiment: tiredness and the time in
    the session.
 
@@ -248,13 +248,12 @@ times, where tiredness also rises.
     localization: probably my next project.
 
 ## How this was built
-The code was drafted mostly by Claude Code (see the
-[top-level README](../README.md)), including the matching of the answers from
-the log files, the cleaning, the statistics and the classifier. My part: the
-rule that turns two answers into a state, the per-person z-score in the
-classifier, the critique of the design (the constant questions, the
-self-defined depth of meditation), and the checks on tiredness and on the time
-in the session, which Claude coded.
+I built this project with Claude Code (Anthropic's AI coding assistant) as pair
+programmer; the [top-level README](../README.md) describes how we work together.
+Claude drafted most of the code; the questions and the interpretation are mine. I
+brought in the topic and my own experience with meditation. From it came the
+critique of the design (the constant questions, the self-defined depth of
+meditation) and the checks on tiredness and on the time in the session.
 
 ## References
 - Brandmeyer, T., & Delorme, A. (2018). Reduced mind wandering in experienced

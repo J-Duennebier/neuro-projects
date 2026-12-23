@@ -61,6 +61,12 @@ Interspike interval: 11.00 ms in the simulation, 10.99 ms analytically.
 Below the rheobase of 2 nA the neuron is silent; above it, the rate rises
 continuously from 0 Hz. Simulation and analytical rate agree.
 
+The model has no randomness: the same current gives exactly the same spike train
+every time, so its spike count does not vary from trial to trial (Fano factor
+F = 0). Real neurons are far from this. [Project 02](../02-mouse-neuropixels/)
+measures how far, and then adds noise to this LIF neuron to find out which
+ingredient is missing.
+
 ### Hodgkin-Huxley neuron
 ![HH voltage trace and gates at 10 µA/cm²](figures/hh_trace_10uA.png)
 
@@ -144,17 +150,18 @@ from details of the book's simulation that are not given in the text.
 - LIF has no spike shape, no refractory period and no adaptation (Sect. 1.4).
 - Coarse resolution: currents in steps of 0.5 µA/cm² (0.25 µA/cm² in the
   appendix), rates resolved to 2 Hz.
-- Next: give both models a noisy input and test whether the HH jump survives;
+- Next: give the HH model a noisy input, too, and test whether its jump survives;
   find the missing detail that moves the cortical jump from about 1 to
   2.7 µA/cm².
 
 ## How this was built
-The code was drafted mostly by Claude Code (see the
-[top-level README](../README.md)). My part: the LIF Euler step and the HH
-potassium current, predictions before running cells, the checks against the
-analytical solution and the textbook, and the interpretation. For the Table 2.1
-appendix, which Claude ran for the most part, I asked whether our own code could
-be the cause and decided to stop after a time box and report a partial
+I built this project with Claude Code (Anthropic's AI coding assistant) as pair
+programmer; the [top-level README](../README.md) describes how we work together.
+Claude drafted most of the code; the questions, predictions and interpretation are
+mine. I worked through the theory first, made predictions before running cells and
+checked the results against the analytical solution and the textbook. When the
+book's Table 2.1 did not reproduce its own figure, I asked whether our code could
+be the cause, and decided to stop after a time box and report a partial
 reproduction.
 
 ## References
